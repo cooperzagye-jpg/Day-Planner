@@ -1,0 +1,309 @@
+/* ==============================================
+   Day Planner — Global Styles
+   Aesthetic: Editorial / Refined Minimalism
+   ============================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ─────────────────────── */
+:root {
+  --font-display: 'Playfair Display';
+  --font-body: 'DM Sans';
+  --font-mono: 'DM Mono';
+
+  --color-bg: #faf8f5;
+  --color-bg-warm: #f2ede6;
+  --color-card: #ffffff;
+  --color-ink: #0f0e0d;
+  --color-ink-soft: #2a2825;
+  --color-ink-muted: #6b6660;
+  --color-ink-faint: #a8a39d;
+  --color-accent: #c8a96e;
+  --color-border: #e8e2da;
+
+  --priority-low: #4ade80;
+  --priority-low-bg: #f0fdf4;
+  --priority-low-text: #166534;
+  --priority-medium: #fb923c;
+  --priority-medium-bg: #fff7ed;
+  --priority-medium-text: #9a3412;
+  --priority-high: #f43f5e;
+  --priority-high-bg: #fff1f2;
+  --priority-high-text: #9f1239;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-card: 0 1px 3px rgba(15,14,13,0.06), 0 4px 16px rgba(15,14,13,0.08);
+  --shadow-hover: 0 4px 8px rgba(15,14,13,0.08), 0 12px 32px rgba(15,14,13,0.12);
+  --shadow-modal: 0 8px 32px rgba(15,14,13,0.18);
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base Reset ────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Typography ────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-faint);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-muted);
+}
+
+/* ── Component Utilities ───────────────────────── */
+@layer components {
+  /* Timeline connector line */
+  .timeline-line {
+    position: absolute;
+    left: 56px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--color-border) 8%, var(--color-border) 92%, transparent);
+  }
+
+  /* Task card */
+  .task-card {
+    background: var(--color-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border);
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .task-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  /* Priority badge */
+  .badge-low    { background: var(--priority-low-bg); color: var(--priority-low-text); }
+  .badge-medium { background: var(--priority-medium-bg); color: var(--priority-medium-text); }
+  .badge-high   { background: var(--priority-high-bg); color: var(--priority-high-text); }
+
+  /* Priority left border accent */
+  .border-low    { border-left: 3px solid var(--priority-low); }
+  .border-medium { border-left: 3px solid var(--priority-medium); }
+  .border-high   { border-left: 3px solid var(--priority-high); }
+
+  /* Modal overlay */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 14, 13, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: fadeIn 150ms ease;
+  }
+  .modal-box {
+    background: var(--color-card);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: var(--color-ink);
+    color: white;
+    border-radius: var(--radius-md);
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-family: var(--font-body), sans-serif;
+    transition: opacity var(--transition), transform var(--transition);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+  .btn-primary:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink-muted);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    transition: background var(--transition), color var(--transition);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-ghost:hover {
+    background: var(--color-bg-warm);
+    color: var(--color-ink);
+  }
+
+  .btn-accent {
+    background: var(--color-accent);
+    color: white;
+    border-radius: var(--radius-md);
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-family: var(--font-body), sans-serif;
+    transition: opacity var(--transition), transform var(--transition);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+  .btn-accent:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  /* Form inputs */
+  .form-input {
+    width: 100%;
+    background: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.9375rem;
+    font-family: var(--font-body), sans-serif;
+    color: var(--color-ink);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(200, 169, 110, 0.15);
+  }
+  .form-input::placeholder {
+    color: var(--color-ink-faint);
+  }
+  
+  .form-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    margin-bottom: 0.375rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* Empty slot */
+  .empty-slot {
+    border: 1.5px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.875rem 1rem;
+    color: var(--color-ink-faint);
+    font-size: 0.875rem;
+    transition: all var(--transition);
+    cursor: pointer;
+  }
+  .empty-slot:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: rgba(200, 169, 110, 0.04);
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 3px;
+    background: var(--color-border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent), #e8c07a);
+    border-radius: 99px;
+    transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* ── Animations ────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.animate-slide-in {
+  animation: slideIn 250ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Staggered children */
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+.stagger > *:nth-child(5) { animation-delay: 160ms; }
+
+/* ── Print / PDF styles ────────────────────────── */
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+}
